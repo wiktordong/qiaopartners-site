@@ -159,7 +159,7 @@ SCRIPT = r"""<script>
   function tag(sel,kind,step,base){$(sel).forEach(function(el,i){el.setAttribute('data-r',kind||'');el.style.setProperty('--d',((base||0)+Math.min(i,6)*(step||0)).toFixed(2)+'s')})}
   tag('.strip a','mask',0.12,0.5);tag('.cred-pic, .banner-pic, .idet .pic','mask',0);tag('.ind','mask',0.1);tag('.art .pic','mask',0.1);
   tag('.shead > div > *, .shead > div > p',0,0.08);tag('.fact','',0.08);tag('.svc','',0.08);tag('.stage','',0.1);tag('.diff','',0.06);tag('.cmp','',0);
-  tag('.sig','',0.06);tag('.row','',0.07);tag('.hh > *','',0.1);tag('.stages','line',0);tag('.quote blockquote, .quote cite, .quote .mark','',0.18);tag('.tl-row','',0.08);tag('.sdet','',0);tag('.idet .txt','',0);tag('.split','',0);tag('.grid-list li','',0.05);tag('.next li','',0.08);tag('.faq details','',0.04);tag('.final .wrap > *','',0.12);
+  tag('.sig','',0.06);tag('.row','',0.07);tag('.hh > *','',0.1);tag('.stages','line',0);tag('.quote blockquote, .quote cite, .quote .mark','',0.18);tag('.path li','',0.15);tag('.sdet','',0);tag('.idet .txt','',0);tag('.split','',0);tag('.grid-list li','',0.05);tag('.next li','',0.08);tag('.faq details','',0.04);tag('.final .wrap > *','',0.12);
   function countUp(b){var t=b.firstChild;if(!t||t.nodeType!==3)return;var m=t.nodeValue.match(/^(\D*)(\d+)(.*)$/);if(!m)return;
     var end=+m[2],start=null,dur=1800;function step(now){if(start===null)start=now;var k=Math.min(1,(now-start)/dur),ez=1-Math.pow(1-k,4);t.nodeValue=m[1]+Math.round(end*ez)+m[3];if(k<1)requestAnimationFrame(step)}
     t.nodeValue=m[1]+'0'+m[3];requestAnimationFrame(step)}
@@ -224,13 +224,14 @@ def org_ld(k):
     c = L[k]
     return {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "/#org", "name": "Qiao Partners",
             "url": SITE + "/", "logo": SITE + "/favicon-192.png", "image": SITE + "/img/brand/bridge.jpg", "email": EMAIL,
-            "description": L["en"]["home"]["desc"], "slogan": "Your European ambitions. Our local execution.",
+            "description": L["en"]["home"]["desc"], "slogan": "You bring the product. We deliver the results.",
             "areaServed": [{"@type": "Place", "name": "Europe"}, {"@type": "Country", "name": "China"}],
             "knowsLanguage": ["en", "zh", "pl", "ru"], "sameAs": [LINKEDIN],
             "address": {"@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL"},
             "memberOf": [{"@type": "Organization", "name": f'{m["name"]} — {m["full"]["en"]}'} for m in MEMBERS],
-            "knowsAbout": ["Trading partner for Chinese manufacturers in Europe", "Finding European buyers", "Supplier selection in China", "Quality and certification assurance", "European distribution for Chinese manufacturers", "China–Europe market entry", "Distributor management", "Key-account management", "Commercial negotiation", "Aluminium products", "European representation for Chinese companies",
-                           "Distributor identification", "Market intelligence", "Go-to-market strategy"]}
+            "knowsAbout": ["European market entry for Chinese manufacturers", "Exclusive commercial representation in Europe", "European distribution for Chinese manufacturers",
+                           "Finding European buyers", "Certification and CE marking coordination", "Localization of Chinese companies in Europe", "European site selection",
+                           "Joint-venture partner search", "EU local-content and foreign-investment rules", "Key-account and channel management", "European representation for Chinese companies"]}
 
 
 def crumbs_ld(k, trail):

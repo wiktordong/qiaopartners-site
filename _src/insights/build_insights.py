@@ -14,9 +14,14 @@ from articles import ARTICLES, SERIES  # noqa: E402
 from articles_zh import ZH, ALT_ZH, SERIES_ZH  # noqa: E402
 from articles_pl import PL, ALT_PL, TOPIC as TOPIC_PL  # noqa: E402
 from articles_ru import RU, ALT_RU, TOPIC as TOPIC_RU  # noqa: E402
+import articles_policy as POL  # noqa: E402
+
+ARTICLES = list(ARTICLES) + [POL.A_EN]
 
 # Full article translations per language; every article must exist in every language.
 TR = {"zh": ZH, "pl": PL, "ru": RU}
+for _k in TR:
+    TR[_k][POL.SLUG] = POL.TR[_k]
 ALT_TR = {"zh": ALT_ZH, "pl": ALT_PL, "ru": ALT_RU}
 MENU = {"en": "Menu", "pl": "Menu", "zh": "菜单", "ru": "Меню"}
 ONPAGE = {"en": "On this page", "zh": "本页内容", "pl": "W tym artykule", "ru": "В этой статье"}
@@ -35,7 +40,23 @@ RELEASE = {
     "china-europe-biomethane-investment": date(2026, 11, 23),
     "biomethane-revenue-stack-eu-regulation": date(2026, 11, 30),
     "poland-biomethane-market-2026": date(2026, 12, 7),
+    POL.SLUG: date(2026, 12, 9),
 }
+
+# Series an article belongs to: URL folder, series name (None = no series label) and topic, per language.
+# Dec 2026: the biomethane series label is no longer shown; its one public article keeps its URL and is filed under "Energy markets".
+SER = {
+    "biomethane": dict(path="biomethane", name=None,
+                       topic={"en": "Energy markets", "pl": "Rynki energii", "zh": "能源市场", "ru": "Энергетические рынки"}),
+    "industrial-policy": dict(path="industrial-policy",
+                              name={"en": "Europe's industrial policy", "pl": "Polityka przemysłowa Europy", "zh": "欧洲产业政策", "ru": "Промышленная политика Европы"},
+                              topic={"en": "Industrial policy", "pl": "Polityka przemysłowa", "zh": "产业政策", "ru": "Промышленная политика"}),
+}
+LOCALIZATION_SLUG = POL.SLUG
+
+
+def ser(a):
+    return SER[a.get("series", "biomethane")]
 
 # 13 Nov 2026: Wiktor decided to publish part 1 only; no further biomethane articles.
 # Articles listed here are kept in the source but NOT built or listed (held back pending a conflict-of-interest
@@ -50,7 +71,7 @@ HIDDEN = {
 
 UI = {
     "en": dict(lang="en", base="/", ins="/insights/", label="EN", h1="Insights",
-               dek="Research on Europe's energy transition and the China–Europe corridor: markets, regulation, equipment and trade.",
+               dek="Research on European markets, regulation and industrial policy for manufacturers entering Europe from China.",
                series="Series", latest="Latest", parts="part series", part="Part", of="of", read="min read",
                next="Next in the series", out="Published", toc="In this series", topics="Topics", keypoints="Key points",
                prev="Previous", nxt="Next", crumbs="Insights", note="", banner="Now booking market checks for Q1 2027",
@@ -58,7 +79,7 @@ UI = {
                nav=[("About", "/#about"), ("Services", "/#services"), ("Market trends", "/#sectors"), ("Insights", "/insights/"), ("Contact", "/#contact")],
                foot="Qiao Partners provides commercial advisory services. This material is for information only and is not investment advice. Views are those of Qiao Partners at the date of publication."),
     "pl": dict(lang="pl", base="/pl/", ins="/pl/insights/", label="PL", h1="Analizy",
-               dek="Analizy transformacji energetycznej w Europie i korytarza Chiny–Europa: rynki, regulacje, urządzenia i handel.",
+               dek="Analizy europejskich rynków, regulacji i polityki przemysłowej dla producentów wchodzących do Europy z Chin.",
                series="Seria", latest="Najnowsze", parts="części", part="Część", of="z", read="min czytania",
                next="Następna część", out="Opublikowano", toc="W tej serii", topics="Tematy", keypoints="Najważniejsze",
                prev="Poprzednia", nxt="Następna", crumbs="Analizy",
@@ -68,7 +89,7 @@ UI = {
                nav=[("O nas", "/pl/#about"), ("Usługi", "/pl/#services"), ("Trendy rynkowe", "/pl/#sectors"), ("Analizy", "/pl/insights/"), ("Kontakt", "/pl/#contact")],
                foot="Qiao Partners świadczy usługi doradztwa biznesowego. Materiały mają charakter wyłącznie informacyjny i nie stanowią doradztwa inwestycyjnego."),
     "zh": dict(lang="zh-CN", base="/zh/", ins="/zh/insights/", label="中文", h1="洞察",
-               dek="关于欧洲能源转型与中欧通道的研究：市场、监管、设备与贸易。",
+               dek="面向进入欧洲的中国制造企业：关于欧洲市场、监管与产业政策的研究。",
                series="系列", latest="最新", parts="篇系列", part="第", of="篇，共", read="分钟阅读",
                next="系列下一篇", out="发布于", toc="本系列", topics="主题", keypoints="要点",
                prev="上一篇", nxt="下一篇", crumbs="洞察",
@@ -78,7 +99,7 @@ UI = {
                nav=[("关于我们", "/zh/#about"), ("服务", "/zh/#services"), ("市场趋势", "/zh/#sectors"), ("洞察", "/zh/insights/"), ("联系我们", "/zh/#contact")],
                foot="Qiao Partners 提供商业咨询服务。本材料仅供参考，不构成投资建议。"),
     "ru": dict(lang="ru", base="/ru/", ins="/ru/insights/", label="RU", h1="Аналитика",
-               dek="Исследования энергетического перехода в Европе и коридора Китай–Европа: рынки, регулирование, оборудование и торговля.",
+               dek="Исследования европейских рынков, регулирования и промышленной политики для производителей, выходящих в Европу из Китая.",
                series="Серия", latest="Новое", parts="частей", part="Часть", of="из", read="мин чтения",
                next="Следующая часть", out="Опубликовано", toc="В этой серии", topics="Темы", keypoints="Главное",
                prev="Предыдущая", nxt="Следующая", crumbs="Аналитика",
@@ -175,6 +196,7 @@ IMG = {
     "china-europe-biomethane-investment": ("insights/solar-handshake-sunset.jpg", "insights/handshake-close.jpg", "insights/handshake-tower.jpg"),
     "biomethane-revenue-stack-eu-regulation": ("insights/solar-wind-coast.jpg", "insights/eu-flags-berlaymont.jpg", "insights/solar-forest-aerial.jpg"),
     "poland-biomethane-market-2026": ("insights/tractor-mowing.jpg", "insights/wind-patchwork.jpg", "insights/solar-lake.jpg"),
+    POL.SLUG: ("insights/eu-flags-berlaymont.jpg", "insights/handshake-tower.jpg", "insights/winding-road-fields.jpg"),
 }
 HUB_IMG, SERIES_IMG = "insights/solar-field-aerial.jpg", "insights/winding-road-fields.jpg"
 
@@ -228,6 +250,19 @@ def published():
     return [a for a in ARTICLES if a["slug"] not in HIDDEN and RELEASE[a["slug"]] <= TODAY]
 
 
+def listed():
+    """Published and not a draft: what the Insights list, home page, sitemap and llms.txt show."""
+    return [a for a in published() if not a.get("draft")]
+
+
+def link_for(slug, k):
+    """URL of a built article in language k, or None if it is not built."""
+    for a in published():
+        if a["slug"] == slug:
+            return art_url(a, k)
+    return None
+
+
 def upcoming():
     return [a for a in ARTICLES if a["slug"] not in HIDDEN and RELEASE[a["slug"]] > TODAY]
 
@@ -275,7 +310,7 @@ def _css_v():
 def latest(k, n=3):
     """Newest published articles for the home page: (title, url, image, alt, date)."""
     out = []
-    for a in list(reversed(published()))[:n]:
+    for a in list(reversed(listed()))[:n]:
         out.append((t_art(a, k)[0], art_url(a, k), IMG[a["slug"]][0], alt(IMG[a["slug"]][0], k), fdate(RELEASE[a["slug"]], k)))
     return out
 
@@ -286,7 +321,7 @@ def has_tr(a, k):
 
 def art_url(a, k="en"):
     pre = UI[k]["base"].rstrip("/") if has_tr(a, k) else ""
-    return f"{pre}/insights/{SERIES['slug']}/{a['slug']}/"
+    return f"{pre}/insights/{ser(a)['path']}/{a['slug']}/"
 
 
 def loc(a, k):
@@ -307,7 +342,7 @@ def t_series(k):
 
 
 def hub(k, css):
-    u, pub, up = UI[k], published(), upcoming()
+    u, pub, up = UI[k], listed(), []
     name, dek = t_series(k)
     total = len(visible())
     toc = "".join(f'<li><a href="{art_url(a, k)}"><span class="toc-n">{a["part"]:02d}</span><span class="toc-t">{escape(t_art(a, k)[0])}</span></a></li>' for a in pub)
@@ -318,12 +353,13 @@ def hub(k, css):
     soon = "".join(f'''<article class="card soon"><a class="thumb" tabindex="-1" aria-hidden="true">{img(IMG[a["slug"]][0], "")}</a>
 <div class="eyebrow">{escape(u["next"])} · {fdate(RELEASE[a["slug"]], k)}</div>
 <h3>{escape(t_art(a, k)[0])}</h3><p>{escape(t_art(a, k)[1])}</p></article>''' for a in up[:2])
-    cards = "".join(f'''<article class="card"><a class="thumb" href="{art_url(a, k)}" tabindex="-1" aria-hidden="true">{img(IMG[a["slug"]][0], "", k=k)}</a><div class="eyebrow">{escape(SERIES["topic"] if k == "en" else name)}</div>
+    cards = "".join(f'''<article class="card"><a class="thumb" href="{art_url(a, k)}" tabindex="-1" aria-hidden="true">{img(IMG[a["slug"]][0], "", k=k)}</a><div class="eyebrow">{escape(ser(a)["topic"][k])}</div>
 <h3><a href="{art_url(a, k)}">{escape(t_art(a, k)[0])}</a></h3><p>{escape(t_art(a, k)[1])}</p>
 <div class="meta">{fdate(RELEASE[a["slug"]], k)} · {read_min(a)} {escape(u["read"])}</div></article>''' for a in reversed(pub))
     show_note = u["note"] and any(not has_tr(a, k) for a in pub)
     note = f'<p class="lang-note">{escape(u["note"])}</p>' if show_note else ""
-    series_html = (f'''<div class="section-h"><h2>{escape(u["series"])}</h2></div>
+    series_html = ""
+    _unused = (f'''<div class="section-h"><h2>{escape(u["series"])}</h2></div>
 <section class="series-feature"><div>
 <figure class="series-pic">{img(SERIES_IMG, "")}</figure>
 <div class="eyebrow">{total}-{escape(u["parts"])}</div>
@@ -344,7 +380,7 @@ def hub(k, css):
 
 
 def part_of(n, k):
-    if len(visible()) < 2:
+    if True:  # one article per series for now: no "part x of y"
         return ""
     if k == "zh":
         return f"第{n}篇，共{len(visible())}篇"
@@ -354,16 +390,16 @@ def part_of(n, k):
 
 def article(i, css, k="en"):
     """Article page in language k (k must be "en" or have a translation in TR)."""
-    pub = published()
-    src = pub[i]
+    src = published()[i]
+    pub = [b for b in published() if b.get("series", "biomethane") == src.get("series", "biomethane") and (not b.get("draft") or b is src)]
     a = loc(src, k)
     u = UI[k]
-    sname = SERIES["name"] if k == "en" else t_series(k)[0]
-    topic = SERIES["topic"] if k == "en" else TOPIC[k]
+    topic = ser(src)["topic"][k]
+    sname = ser(src)["name"][k] if ser(src)["name"] else topic
     zh = k == "zh"
     kp = "".join(f"<li>{escape(x)}</li>" for x in a["keypoints"])
     rail = "".join(f'<li><a href="{art_url(b, k)}"{" aria-current=\"page\"" if b is src else ""}><span>{b["part"]:02d}</span><span>{escape(loc(b, k)["short"])}</span></a></li>' for b in pub)
-    up = upcoming()
+    up = []
     if up:
         rail += f'<li><span class="meta">{up[0]["part"]:02d} · {escape(loc(up[0], k)["short"])} · {fdate(RELEASE[up[0]["slug"]], k)}</span></li>'
     prev_ = pub[i - 1] if i > 0 else None
@@ -391,13 +427,13 @@ def article(i, css, k="en"):
 <figure class="cover">{img(cover, "", lazy=False, k=k)}<figcaption>{escape(alt(cover, k))}</figcaption></figure></header>
 <div class="art-grid">
  <article class="prose">
-  <section class="keypoints" aria-label="{escape(u["keypoints"])}"><h2>{escape(u["keypoints"])}</h2><ul>{kp}</ul></section>
+  {f'<section class="keypoints" aria-label="{escape(u["keypoints"])}"><h2>{escape(u["keypoints"])}</h2><ul>{kp}</ul></section>' if kp else ""}
   {art_body}
   {pager}
  </article>
  <aside class="rail"><div class="rail-sticky">
   <div class="rail-block"><h2>{escape(ONPAGE.get(k, ONPAGE["en"]))}</h2><ol class="contents">{contents}</ol></div>
-  <div class="rail-block"><h2>{escape(u["toc"])}</h2><ol>{rail}</ol></div>
+  {f'<div class="rail-block"><h2>{escape(u["toc"])}</h2><ol>{rail}</ol></div>' if len(pub) > 1 else ""}
   <div class="rail-block"><h2>{escape(u["topics"])}</h2><p>{escape(a["keywords"])}</p></div>
  </div></aside>
 </div>
@@ -407,7 +443,10 @@ def article(i, css, k="en"):
           "author": {"@type": "Organization", "name": AUTHOR, "url": SITE}, "publisher": {"@type": "Organization", "name": "Qiao Partners", "url": SITE},
           "isPartOf": {"@type": "CreativeWorkSeries", "name": sname}, "image": f"{SITE}/img/{cover}", "keywords": a["keywords"], "mainEntityOfPage": f"{SITE}{art_url(src, k)}"}
     paths = {x: (art_url(src, x) if x == "en" or has_tr(src, x) else UI[x]["ins"]) for x in UI}
-    return page(k, f"{a['title']} | Qiao Partners", a["seo"], art_url(src, k), "/insights/insights.css", body, ld, paths, og="article")
+    doc = page(k, f"{a['title']} | Qiao Partners", a["seo"], art_url(src, k), "/insights/insights.css", body, ld, paths, og="article")
+    if src.get("draft"):
+        doc = doc.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"', 1)
+    return doc
 
 
 def build(root: Path):
@@ -430,14 +469,15 @@ def build(root: Path):
         (d / "index.html").write_text(hub(k, "/insights/insights.css"), encoding="utf-8")
     pub = published()
     for i, a in enumerate(pub):
-        d = out / SERIES["slug"] / a["slug"]
+        d = out / ser(a)["path"] / a["slug"]
         d.mkdir(parents=True)
         (d / "index.html").write_text(article(i, "/insights/insights.css"), encoding="utf-8")
         for k in TR:
             if has_tr(a, k):
-                d = root / k / "insights" / SERIES["slug"] / a["slug"]
+                d = root / k / "insights" / ser(a)["path"] / a["slug"]
                 d.mkdir(parents=True, exist_ok=True)
                 (d / "index.html").write_text(article(i, "/insights/insights.css", k), encoding="utf-8")
+    pub = listed()
     urls = [UI[k]["ins"] for k in UI] + [art_url(a) for a in pub] + [art_url(a, k) for k in TR for a in pub if has_tr(a, k)]
     return urls, [(a["title"], art_url(a), a["seo"]) for a in pub]
 

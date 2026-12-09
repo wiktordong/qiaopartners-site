@@ -158,3 +158,8 @@
 .ins{font-variant-numeric:tabular-nums}
 /* Cover photo sits in the reading width so smaller photos stay sharp */
 .ins .cover{max-width:var(--wide)}
+
+/* draft placeholder article (Dec 2026) */
+.ins .draft-note{border:1px dashed var(--accent-soft);padding:1rem 1.25rem;margin:0 0 2rem;font-size:.95rem;background:var(--wash)}
+.ins .prose p.draft{color:var(--muted);font-style:italic}
+@media (prefers-color-scheme:dark){.ins .draft-note{background:transparent}}

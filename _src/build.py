@@ -1,7 +1,7 @@
 # Builds the whole site in four languages (EN at /, PL at /pl/, ZH at /zh/, RU at /ru/) plus Insights, sitemap, robots and llms.txt.
 # Run from the repository root:  python3 _src/build.py
 # Copy lives in _src/lang/<code>.py, settings in _src/settings.py, design in _src/site.css, page chrome in _src/chrome.py.
-import os, shutil, sys
+import json, os, shutil, sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -69,33 +69,11 @@ def phero(k, page, eb, h1, lead, extra=""):
 </section>'''
 
 
-BARS = [(0, 1.4), (1.2, 6), (3, 10), (5, 14), (8, 18)]
-MONTHS = 18
-
-
-def timeline(k):
+def path_html(k):
+    """The three stages drawn as one path (milestone above, stage name below)."""
     h = L[k]["home"]
-    months = "".join(f"<span>{i}</span>" for i in range(1, MONTHS + 1))
-    rows = ""
-    for i, ((name, title, desc, dur, fmt, out), (a, z)) in enumerate(zip(h["stages"], BARS)):
-        ongoing = " on" if i == 4 else ""
-        rows += (f'<div class="tl-row"><div class="tl-lab"><b>{e(name)}</b><span>{e(dur)}</span></div>'
-                 f'<div class="tl-track"><i class="tl-bar{ongoing}" style="--a:{a / MONTHS * 100:.2f}%;--w:{(z - a) / MONTHS * 100:.2f}%;--d:{0.25 + i * 0.18:.2f}s"></i></div></div>')
-    return f'''<div class="tl" data-r=""><div class="tl-head"><h3>{e(h["tl_h"])}</h3><div class="tl-months"><em>{e(h["tl_unit"])}</em>{months}</div></div>{rows}
-      <p class="tl-note">{e(h["tl_note"])}</p></div>'''
-
-
-def stages_html(k):
-    h = L[k]["home"]
-    return "".join(f'''<li class="stage"><span class="n">0{n + 1}</span><h3>{e(a.upper() if k != "zh" else a)}</h3><p class="t">{e(t)}</p><p>{e(p)}</p>
-      <dl><div><dt>{e(h["tl_dur"])}</dt><dd>{e(dur)}</dd></div><div><dt>{e(h["tl_fmt"])}</dt><dd>{e(fmt)}</dd></div><div><dt>{e(h["tl_out"])}</dt><dd>{e(out)}</dd></div></dl></li>'''
-                   for n, (a, t, p, dur, fmt, out) in enumerate(h["stages"]))
-
-
-def stages_simple(k):
-    h = L[k]["home"]
-    return "".join(f'<li class="stage"><span class="n">0{n + 1}</span><h3>{e(a.upper() if k != "zh" else a)}</h3><p class="t">{e(t)}</p></li>'
-                   for n, (a, t, *_rest) in enumerate(h["stages"]))
+    items = "".join(f'<li><i aria-hidden="true"></i><b>{e(m)}</b><span>{e(st)}</span></li>' for m, st in h["path"])
+    return f'<ol class="path">{items}</ol>'
 
 
 def quote(k, pic="brand/bridge-bay.jpg", pos="55% 45%"):
@@ -108,7 +86,6 @@ def quote(k, pic="brand/bridge-bay.jpg", pos="55% 45%"):
 def home(k, has_ins):
     c, h = L[k], L[k]["home"]
     d = c["qiao_def"]
-    bar = "".join(f'<a href="{url(k, "services", s["id"])}"><span>{s["n"]}</span>{e(s["title"])}</a>' for s in c["services"])
     facts = []
     for label, val, note in h["facts"]:
         if val == "@sinocham":
@@ -118,19 +95,15 @@ def home(k, has_ins):
         facts.append(f'<div class="fact"><dt>{e(label)}</dt>{v}</div>')
     svcs = "".join(f'''<a class="row" href="{url(k, "services", s["id"])}"><span class="n">{s["n"]}</span><h3>{e(s["title"])}</h3><p>{e(s["short"])}</p>{AR}</a>''' for s in c["services"])
     inds = "".join(f'''<a class="ind" href="{url(k, "industries", i["id"])}">{img(i["img"], i["alt"])}<div class="in"><h3>{e(i["title"])}</h3></div></a>''' for i in c["industries"])
-    stages = stages_html(k)
-    ch = h["cmp_head"]
-    rows = "".join(f'<tr><th scope="row">{e(a)}</th><td data-h="{e(ch[1])}">{e(b)}</td><td data-h="{e(ch[2])}">{e(x)}</td></tr>' for a, b, x in h["cmp"])
-    diffs = "".join(f'<li class="diff"><span class="n">0{n + 1}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for n, (t, p) in enumerate(h["diffs"]))
     sigs = "".join(f'''<a class="row sigrow" href="{e(u)}" rel="noopener" target="_blank"><span class="n">{e(dt)}</span><h3>{e(hh)}</h3><p>{e(s)}</p>{AR}</a>''' for t, dt, hh, p, s, u in h["signals"][:3])
     arts = ""
     if has_ins:
         cards = "".join(f'<a class="art" href="{u}"><div class="pic">{img(im, al)}</div><span>{e(dt)}</span><h3>{e(t)}</h3></a>'
                         for t, u, im, al, dt in build_insights.latest(k, 3))
         arts = f'<div class="arts">{cards}</div>'
-    _shots = [("brand/wind-sunset.jpg", "energy-infrastructure", "60% 55%"), ("brand/robot-welding.jpg", "industrial-technology", "50% 45%"),
-             ("brand/auto-assembly.jpg", "mobility-automotive", "50% 55%"), ("brand/factory-hall.jpg", "industrial-technology", "50% 40%")]
-    _strip = "".join(f'<a href="{url(k, "industries", sec)}">{img(f, cap, pos=pos)}<span>{e(cap)}</span></a>' for (f, sec, pos), cap in zip(_shots, c["strip"]))
+    now_url = build_insights.link_for(build_insights.LOCALIZATION_SLUG, k) or (url(k, "insights") if has_ins else "")
+    now_link = f'<p><a class="tlink" href="{now_url}">{e(h["now_link"])} {AR}</a></p>' if now_url else ""
+
     def hh(title, link="", label=""):
         more = f'<a class="tlink" href="{link}">{e(label)} {AR}</a>' if link else ""
         return f'<div class="hh"><h2 class="h2">{e(title)}</h2>{more}</div>'
@@ -153,15 +126,19 @@ def home(k, has_ins):
 </section>
 
 <section class="sec flush" id="services">
-  <div class="wrap">{hh(c["nav"]["services"], url(k, "services"), c["all_services"])}<div class="rows">{svcs}</div></div>
+  <div class="wrap">{hh(h["svc_h"], url(k, "services"), c["all_services"])}<div class="rows">{svcs}</div></div>
+</section>
+
+<section class="sec dark path-sec">
+  <div class="wrap"><h2 class="h2">{e(h["path_h"])}</h2>{path_html(k)}<p class="path-note">{e(h["path_p"])}</p></div>
+</section>
+
+<section class="sec now">
+  <div class="wrap"><div class="split"><h2>{e(h["now_h"])}</h2><div class="body"><p class="lead">{e(h["now_p"])}</p>{now_link}</div></div></div>
 </section>
 
 <section class="sec flush" id="industries">
-  <div class="wrap">{hh(c["nav"]["industries"], url(k, "industries"), c["all_industries"])}<div class="inds">{inds}</div></div>
-</section>
-
-<section class="sec dark">
-  <div class="wrap">{hh(h["appr_h_home"], url(k, "services"), c["more"])}<ol class="stages simple">{stages_simple(k)}</ol></div>
+  <div class="wrap">{hh(c["nav"]["industries"], url(k, "industries"), c["all_industries"])}<div class="inds six">{inds}</div></div>
 </section>
 
 <section class="sec" id="insights">
@@ -200,32 +177,40 @@ def about(k, has_ins):
 
 
 # ---------------------------------------------------------------- Services
+OLD_SVC = {"#market-entry": "#enter", "#sales": "#enter", "#distribution": "#enter", "#brand": "#localize"}
+OLD_IND = {"#energy-storage": "#grid-power", "#solar-grid": "#grid-power", "#ev-trucks": "#e-mobility", "#engines-power": "#machinery",
+           "#mining-machinery": "#machinery", "#aluminium": "#components-materials"}
+
+
+def hash_redirect(m):
+    """Old anchors (before the Dec 2026 restructure) jump to their new section."""
+    return f'<script>(function(){{var m={json.dumps(m)};var t=m[location.hash];if(t)location.replace(t);}})();</script>'
+
+
 def services(k, has_ins):
     c, s = L[k], L[k]["svc_page"]
     sub = "".join(f'<a href="#{x["id"]}"><span>{x["n"]}</span>{e(x["title"])}</a>' for x in c["services"])
+    ticks = lambda items: "".join(f"<li>{e(n)}</li>" for n in items)
     dets = []
     for x in c["services"]:
-        note = f'<p class="note">{e(x["note"])}</p>' if x.get("note") else ""
         dets.append(f'''<article class="sdet" id="{x["id"]}">
       <div class="l"><span class="n">{x["n"]}</span><h2>{e(x["title"])}</h2><p>{e(x["desc"])}</p>
         <a class="btn solid" href="{url(k, "contact")}?type={x["cta_type"]}">{e(x["cta"])} {AR}</a></div>
       <div class="r">
-        <div><h3>{e(s["needs_h"])}</h3><ul class="ticks">{"".join(f"<li>{e(n)}</li>" for n in x["needs"])}</ul></div>
-        <div><h3>{e(s["deliv_h"])}</h3><ul class="ticks">{"".join(f"<li>{e(n)}</li>" for n in x["deliv"])}</ul></div>
-        <div><h3>{e(s["fmt_h"])}</h3><p class="fmt">{e(x["fmt"])}</p></div>{note}
+        <div><h3>{e(s["get_h"])}</h3><ul class="ticks">{ticks(x["get"])}</ul></div>
+        <div><h3>{e(s["bring_h"])}</h3><ul class="ticks">{ticks(x["bring"])}</ul></div>
+        <div><h3>{e(s["out_h"])}</h3><p class="fmt">{e(x["outcome"])}</p></div>
       </div></article>''')
     body = f'''{phero(k, "services", s["eyebrow"], s["h1"], s["lead"])}
 <nav class="subnav" aria-label="{e(s["eyebrow"])}"><div class="wrap">{sub}</div></nav>
-<section class="sec dark"><div class="wrap">{shead(c["home"]["appr_eyebrow"], c["home"]["appr_h"], c["home"]["appr_p"])}<ol class="stages">{stages_html(k)}</ol>{timeline(k)}</div></section>
 <section class="sec"><div class="wrap">{"".join(dets)}</div></section>
 <section class="sec stone"><div class="wrap">
   <div class="split"><h2>{e(s["spec_h"])}</h2><div class="body"><p>{e(s["spec_p"])}</p></div></div>
   <hr class="rule" style="margin-block:clamp(48px,6vw,72px)">
-  <div class="split"><h2>{e(s["fees_h"])}</h2><div class="body"><p>{e(s["fees_p"])}</p></div></div>
-  <hr class="rule" style="margin-block:clamp(48px,6vw,72px)">
   <div class="split"><h2>{e(s["eu2cn_h"])}</h2><div class="body"><p>{e(s["eu2cn_p"])}</p><p><a class="tlink" href="{url(k, "china")}">{e(c["more"])} {AR}</a></p></div></div>
 </div></section>
-{final(k)}'''
+{final(k)}
+{hash_redirect(OLD_SVC)}'''
     ld = [org_ld(k), crumbs_ld(k, [(c["nav"]["home"], url(k, "home")), (c["nav"]["services"], url(k, "services"))])] + \
          [{"@context": "https://schema.org", "@type": "Service", "name": x["title"], "description": x["desc"], "serviceType": x["title"],
            "provider": {"@id": SITE + "/#org"}, "areaServed": "Europe", "url": SITE + url(k, "services", x["id"])} for x in c["services"]]
@@ -245,7 +230,8 @@ def industries(k, has_ins):
     body = f'''{phero(k, "industries", p["eyebrow"], p["h1"], p["lead"])}
 <nav class="subnav" aria-label="{e(p["eyebrow"])}"><div class="wrap">{sub}</div></nav>
 <section class="sec stone"><div class="wrap">{dets}<p class="note" style="margin-top:56px">{e(p["note"])}</p></div></section>
-{final(k)}'''
+{final(k)}
+{hash_redirect(OLD_IND)}'''
     ld = [org_ld(k), crumbs_ld(k, [(c["nav"]["home"], url(k, "home")), (c["nav"]["industries"], url(k, "industries"))])]
     return document(k, "industries", p["title"], p["desc"], paths_for("industries"), body, ld, has_ins)
 
@@ -266,7 +252,7 @@ def contact(k, has_ins):
         <label><span>{e(f["f_industry"])}{req}</span><select name="industry" required>{opts(f["ind_opts"])}</select></label>
         <label><span>{e(f["f_size"])}{req}</span><select name="company_size" required>{opts(f["sizes"])}</select></label></fieldset>
       <fieldset><legend>{e(f["lg3"])}</legend>
-        <label><span>{e(f["f_presence"])}{req}</span><select name="european_presence" required>{opts(f["presence"])}</select></label>
+        <label><span>{e(f["f_presence"])}{opt}</span><select name="where_today"><option value="" selected>{e(f["f_choose"])}</option>{"".join(f"<option>{e(o)}</option>" for o in f["presence"])}</select></label>
         <label><span>{e(f["f_objective"])}{req}</span><select name="objective" required>{opts(f["objectives"])}</select></label>
         <label class="full">{e(f["f_msg"])}<textarea name="message" placeholder="{e(f["f_msg_ph"])}"></textarea></label></fieldset>
       <fieldset><legend>{e(f["lg4"])}</legend>
@@ -306,6 +292,7 @@ def contact(k, has_ins):
 (function(){
   var f=document.getElementById('enquiry');if(!f)return;
   var q=new URLSearchParams(location.search).get('type'),sel=document.getElementById('f-type');
+  q={sales:'expansion',distribution:'expansion',brand:'localize'}[q]||q;
   if(q&&sel&&sel.querySelector('option[value="'+q+'"]'))sel.value=q;
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
@@ -375,11 +362,13 @@ def main():
         + "\n".join(xs) + "\n</urlset>\n")
     en = L["en"]
     llms = ["# Qiao Partners", "", f"> {en['home']['desc']}", "",
-            "Qiao Partners is an independent China–Europe market entry and strategic business development firm based in Warsaw, Poland. "
-            "It is a trading partner and business developer that connects European demand with Chinese supply: it opens European markets and finds local buyers for Chinese manufacturers, selects manufacturers by hand against each buyer's needs, ensures certification, product quality and capacity, and manages the trade and the account. "
+            "Qiao Partners is an independent China–Europe market entry and business development firm based in Warsaw, Poland. "
+            "It helps Chinese manufacturers along one path: enter and sell (market diagnosis, entry model, compliance, first European buyers, exclusive commercial representation or distribution), "
+            "localize once demand is proven (EU entity, site selection, local and joint-venture partners, permits and incentives, hiring, European brand), "
+            "and run Europe (ongoing representation, key accounts, channel management, regulatory monitoring). It does not trade as principal. "
             "It is not a law firm, tax adviser, certification body or investment adviser, and it does not invest or give investment advice.", "",
             "## Services"] + [f"- [{s['title']}]({SITE}{url('en', 'services', s['id'])}): {s['desc']}" for s in en["services"]] + \
-           ["", "## Industries"] + [f"- {i['title']}: {', '.join(i['items'])}" for i in en["industries"]] + \
+           ["", "## Sectors"] + [f"- {i['title']}: {', '.join(i['items'])}" for i in en["industries"]] + \
            ["", "## Pages"] + [f"- [{en['nav'].get(p, 'European companies entering China')}]({SITE}{url('en', p)})" for p in PAGES] + \
            [f"- [{L[k]['name']}]({SITE}{url(k, 'home')})" for k in L if k != "en"] + \
            (["", "## Insights"] + [f"- [{t}]({SITE}{u}): {d}" for t, u, d in ins_articles] if ins_articles else []) + \
