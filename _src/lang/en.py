@@ -154,14 +154,13 @@ C = {'lang': 'en',
                  'entry': ['Machinery Regulation (EU) 2023/1230, applicable from 20 January 2027',
                            'Stage V emission limits for non-road engines: Regulation (EU) 2016/1628',
                            'Outdoor Noise Directive 2000/14/EC']}],
- 'home': {'title': 'Qiao Partners | Europe for Chinese Makers of Switchgear, Transformers, Electric Trucks and Water Equipment',
-          'desc': 'Qiao Partners helps Chinese manufacturers of switchgear, transformers, electric trucks, chargers and water-treatment systems win customers in Europe and, when '
-                  'demand is proven, build a lasting European presence.',
+ 'home': {'title': 'Qiao Partners | European Market Entry, Distribution and Localization for Chinese Manufacturers',
+          'desc': 'Qiao Partners helps Chinese manufacturers win customers in Europe and, when demand is proven, build a lasting European presence: market entry, sales and '
+                  'distribution, localization and ongoing European representation.',
           'eyebrow': 'Qiao Partners | China–Europe Advisory',
           'h1a': 'You bring the product.',
           'h1b': 'We deliver the results.',
-          'lead': 'Qiao Partners helps Chinese manufacturers of switchgear, transformers, electric trucks, chargers and water-treatment systems win customers in Europe and, when '
-                  'demand is proven, build a lasting European presence.',
+          'lead': 'Qiao Partners helps Chinese manufacturers win customers in Europe and, when demand is proven, build a lasting European presence.',
           'cta1': 'Discuss your European expansion',
           'cta2': 'How we work',
           'cred_eyebrow': 'Credibility',

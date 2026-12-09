@@ -166,14 +166,13 @@ C = {'lang': 'pl',
                  'entry': ['Rozporządzenie maszynowe (UE) 2023/1230, stosowane od 20 stycznia 2027 r.',
                            'Limity emisji Stage V dla silników maszyn mobilnych: rozporządzenie (UE) 2016/1628',
                            'Dyrektywa hałasowa 2000/14/WE dla urządzeń używanych na zewnątrz']}],
- 'home': {'title': 'Qiao Partners | Europa dla chińskich producentów rozdzielnic, transformatorów, ciężarówek elektrycznych i urządzeń wodnych',
-          'desc': 'Qiao Partners pomaga chińskim producentom rozdzielnic, transformatorów, ciężarówek elektrycznych, ładowarek i systemów uzdatniania wody zdobywać klientów w '
-                  'Europie, a gdy popyt jest potwierdzony – budować trwałą obecność na tym rynku.',
+ 'home': {'title': 'Qiao Partners | Wejście na rynek europejski, dystrybucja i lokalizacja dla chińskich producentów',
+          'desc': 'Qiao Partners pomaga chińskim producentom zdobywać klientów w Europie, a gdy popyt jest potwierdzony – budować trwałą obecność na tym rynku: wejście na rynek, '
+                  'sprzedaż i dystrybucja, baza w Europie i stała reprezentacja.',
           'eyebrow': 'Qiao Partners | Doradztwo Chiny–Europa',
           'h1a': 'Wy dajecie produkt.',
           'h1b': 'My dostarczamy wyniki.',
-          'lead': 'Qiao Partners pomaga chińskim producentom rozdzielnic, transformatorów, ciężarówek elektrycznych, ładowarek i systemów uzdatniania wody zdobywać klientów w '
-                  'Europie, a gdy popyt jest potwierdzony – budować trwałą obecność na tym rynku.',
+          'lead': 'Qiao Partners pomaga chińskim producentom zdobywać klientów w Europie, a gdy popyt jest potwierdzony – budować trwałą obecność na tym rynku.',
           'cta1': 'Porozmawiajmy o ekspansji w Europie',
           'cta2': 'Jak pracujemy',
           'cred_eyebrow': 'Wiarygodność',
