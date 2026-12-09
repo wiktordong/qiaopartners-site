@@ -1,6 +1,6 @@
 # Qiao Partners
 
-> Qiao Partners helps Chinese manufacturers win customers in Europe and, when demand is proven, build a lasting European presence: market entry, sales and distribution, localization and ongoing European representation.
+> Qiao Partners helps Chinese manufacturers of heavy machinery, AI data-centre equipment, cooling and water-filtration systems win customers in Europe and, when demand is proven, build a lasting European presence.
 
 Qiao Partners is an independent China–Europe market entry and business development firm based in Warsaw, Poland. It helps Chinese manufacturers along one path: enter and sell (market diagnosis, entry model, compliance, first European buyers, exclusive commercial representation or distribution), localize once demand is proven (EU entity, site selection, local and joint-venture partners, permits and incentives, hiring, European brand), and run Europe (ongoing representation, key accounts, channel management, regulatory monitoring). It does not trade as principal. It is not a law firm, tax adviser, certification body or investment adviser, and it does not invest or give investment advice.
 
@@ -10,12 +10,12 @@ Qiao Partners is an independent China–Europe market entry and business develop
 - [Run Europe](https://qiaopartners.eu/services/#run): Once you are established, we remain your team in Europe. We manage key accounts and distributors, follow regulatory change and act as your day-to-day point of contact, so headquarters has one accountable partner on the ground.
 
 ## Sectors
-- Data-centre infrastructure: Liquid and air cooling, UPS, switchgear and power distribution, Fibre-optic and power cables, Racks and enclosures, Prefabricated modules
-- Grid and power equipment: Power and distribution transformers, Medium- and high-voltage switchgear, Grid automation and protection, Substations and prefabricated units, Battery storage as part of a wider system offer
-- E-mobility and charging: Electric trucks and buses, Electric light commercial vehicles, Depot and public charging equipment, Components and spare parts
-- Industrial and construction machinery: Excavators and loaders, Cranes and lifting equipment, Crushers and screens, Industrial machinery and production lines, Spare parts and service
-- Water treatment and environmental equipment: Membranes and filtration, Pumps and blowers, Wastewater and sludge treatment, Water purification and reuse, Air and emissions treatment
-- Industrial components and materials: Aluminium extrusions, sheet and parts, Steel components and fasteners, Bearings, motors and drives, Electrical and electronic components, Cast and machined parts
+- AI data-centre equipment: UPS and power distribution, Switchgear and busways, Fibre-optic and power cables, Racks, enclosures and containment, Prefabricated modules
+- Cooling systems: Liquid cooling and coolant distribution units, Chillers and dry coolers, Precision air conditioning, Heat exchangers, Industrial process cooling
+- Heavy machinery: Excavators and loaders, Mining and quarrying equipment, Cranes and lifting equipment, Crushers and screens, Spare parts and service
+- Water filtration and treatment: Membranes and filtration, Pumps and blowers, Wastewater and sludge treatment, Water purification and reuse, Industrial water treatment
+- Switchgear and transformers: Medium-voltage switchgear, Grid automation and protection, Dry-type and distribution transformers, Prefabricated substations, Battery storage as part of a wider system offer
+- EV chargers and electric trucks: DC fast chargers, Depot charging for fleets, Heavy electric trucks, Electric buses, Components and spare parts
 
 ## Pages
 - [Home](https://qiaopartners.eu/)

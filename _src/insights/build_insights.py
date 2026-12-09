@@ -246,8 +246,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '&family=Noto+Sans+SC:wght@300;400;500&family=Golos+Text:wght@400;500;600&display=swap">')
 
 
+SHOW_DRAFTS = False  # True only for local review; drafts are never built for the live site
+
+
 def published():
-    return [a for a in ARTICLES if a["slug"] not in HIDDEN and RELEASE[a["slug"]] <= TODAY]
+    return [a for a in ARTICLES if a["slug"] not in HIDDEN and RELEASE[a["slug"]] <= TODAY and (SHOW_DRAFTS or not a.get("draft"))]
 
 
 def listed():

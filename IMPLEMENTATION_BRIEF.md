@@ -18,7 +18,8 @@ Done: new positioning and visual identity, multi-page site (home, about, service
 
 
 ## Open items from the 9 Dec 2026 update (three-stage model)
-- Insights draft "Why localization is becoming the entry ticket to Europe" (_src/insights/articles_policy.py): Wiktor to write the body; set draft=False to list and index it.
-- Sector photos are stand-ins: data centre (glass office), water (port tank farm), machinery (production hall). Real sector photos wanted.
+- Insights draft "Why localization is becoming the entry ticket to Europe" (_src/insights/articles_policy.py): not built for the live site (SHOW_DRAFTS=False). Once written, set draft=False; the home "Why now" link then switches from the Commission announcement to the article.
+- Sector photos are stand-ins from the library (data centre = glass office, cooling = port tank farm, heavy machinery = welding robot, water = lake aerial). Real sector photos wanted; Pinterest images cannot be used (copyright).
 - Contact form: the old required "Current European presence" field was replaced by the optional "Where are you today?" (form field `where_today`).
 - English uses "localize/localization" (brief's wording) next to "-ise" elsewhere; decide on one style.
+- Wiktor's sector ranking (EU imports from China 2025, growth 2022–25) is not on the site: needs a named, linked source first.

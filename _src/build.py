@@ -38,7 +38,12 @@ def paths_for(page):
     return {k: url(k, page) for k in L}
 
 
-def img(src, alt, cls="", lazy=True, pos="50% 50%"):
+# Photo framing for tiles whose subject is off-centre.
+POS = {"insights/charging-mountain.jpg": "50% 88%", "insights/solar-lake.jpg": "0% 45%", "brand/robot-welding.jpg": "55% 50%"}
+
+
+def img(src, alt, cls="", lazy=True, pos=None):
+    pos = pos or POS.get(src, "50% 50%")
     return f'<img class="{cls}" src="/img/{src}" alt="{e(alt)}" style="object-position:{pos}"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
 
 
@@ -101,8 +106,10 @@ def home(k, has_ins):
         cards = "".join(f'<a class="art" href="{u}"><div class="pic">{img(im, al)}</div><span>{e(dt)}</span><h3>{e(t)}</h3></a>'
                         for t, u, im, al, dt in build_insights.latest(k, 3))
         arts = f'<div class="arts">{cards}</div>'
-    now_url = build_insights.link_for(build_insights.LOCALIZATION_SLUG, k) or (url(k, "insights") if has_ins else "")
-    now_link = f'<p><a class="tlink" href="{now_url}">{e(h["now_link"])} {AR}</a></p>' if now_url else ""
+    # Until the Insights article is written, the "Why now" block cites the Commission's own announcement.
+    now_url = build_insights.link_for(build_insights.LOCALIZATION_SLUG, k)
+    now_link = (f'<p><a class="tlink" href="{now_url}">{e(h["now_link"])} {AR}</a></p>' if now_url else
+                f'<p><a class="tlink" href="{build_insights.POL.IAA}" rel="noopener" target="_blank">{e(h["now_link"])} {AR}</a></p>')
 
     def hh(title, link="", label=""):
         more = f'<a class="tlink" href="{link}">{e(label)} {AR}</a>' if link else ""
@@ -178,8 +185,8 @@ def about(k, has_ins):
 
 # ---------------------------------------------------------------- Services
 OLD_SVC = {"#market-entry": "#enter", "#sales": "#enter", "#distribution": "#enter", "#brand": "#localize"}
-OLD_IND = {"#energy-storage": "#grid-power", "#solar-grid": "#grid-power", "#ev-trucks": "#e-mobility", "#engines-power": "#machinery",
-           "#mining-machinery": "#machinery", "#aluminium": "#components-materials"}
+OLD_IND = {"#energy-storage": "#grid-power", "#solar-grid": "#grid-power", "#ev-trucks": "#e-mobility", "#engines-power": "#heavy-machinery",
+           "#mining-machinery": "#heavy-machinery", "#biomethane": "#water"}
 
 
 def hash_redirect(m):
