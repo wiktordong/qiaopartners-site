@@ -74,13 +74,6 @@ def phero(k, page, eb, h1, lead, extra=""):
 </section>'''
 
 
-def path_html(k):
-    """The three stages drawn as one path (milestone above, stage name below)."""
-    h = L[k]["home"]
-    items = "".join(f'<li><i aria-hidden="true"></i><b>{e(m)}</b><span>{e(st)}</span></li>' for m, st in h["path"])
-    return f'<ol class="path">{items}</ol>'
-
-
 def quote(k, pic="brand/bridge-bay.jpg", pos="55% 45%"):
     return f'''<section class="quote"><img class="bg" src="/img/{pic}" style="object-position:{pos}" alt="" loading="lazy" decoding="async">
   <div class="wrap"><div class="mark" lang="zh-CN">桥</div><div><blockquote>{e(L[k]["quote"])}</blockquote><cite>Qiao Partners</cite></div></div>
@@ -110,6 +103,7 @@ def home(k, has_ins):
     now_url = build_insights.link_for(build_insights.LOCALIZATION_SLUG, k)
     now_link = (f'<p><a class="tlink" href="{now_url}">{e(h["now_link"])} {AR}</a></p>' if now_url else
                 f'<p><a class="tlink" href="{build_insights.POL.IAA}" rel="noopener" target="_blank">{e(h["now_link"])} {AR}</a></p>')
+    now_link += f'<p><a class="tlink" href="{ART85}" rel="noopener" target="_blank">{e(h["now_link2"])} {AR}</a></p>'
 
     def hh(title, link="", label=""):
         more = f'<a class="tlink" href="{link}">{e(label)} {AR}</a>' if link else ""
@@ -119,8 +113,16 @@ def home(k, has_ins):
     <p class="def"><b lang="zh-CN">{d[0]}</b>{e(d[1])} <i>{e(d[2])}</i> — {e(d[3])}</p>
     <div class="hero-main"><h1><span class="a">{e(h["h1a"])}</span> <span class="b">{e(h["h1b"])}</span></h1></div>
     <div class="hero-side"><p class="lead">{e(h["lead"])}</p>
-      <div class="ctas"><a class="btn ivory" href="{url(k, "contact")}?type=expansion">{e(h["cta1"])} {AR}</a><a class="tlink" href="{url(k, "services")}">{e(h["cta2"])} {AR}</a></div></div>
+      <div class="ctas"><a class="btn ivory" href="{url(k, "contact")}?type=other">{e(h["cta1"])} {AR}</a><a class="tlink" href="{url(k, "services")}">{e(h["cta2"])} {AR}</a></div></div>
   </div>
+</section>
+
+<section class="sec now">
+  <div class="wrap"><div class="split"><h2>{e(h["now_h"])}</h2><div class="body"><p class="lead">{e(h["now_p"])}</p>{now_link}</div></div></div>
+</section>
+
+<section class="sec flush" id="services">
+  <div class="wrap">{hh(h["svc_h"], url(k, "services"), c["all_services"])}<div class="rows">{svcs}</div></div>
 </section>
 
 <section class="sec">
@@ -130,18 +132,6 @@ def home(k, has_ins):
       <dl class="facts">{"".join(facts)}</dl>
       <a class="tlink" href="{url(k, "about")}">{e(c["nav"]["about"])} {AR}</a></div>
   </div>
-</section>
-
-<section class="sec flush" id="services">
-  <div class="wrap">{hh(h["svc_h"], url(k, "services"), c["all_services"])}<div class="rows">{svcs}</div></div>
-</section>
-
-<section class="sec dark path-sec">
-  <div class="wrap"><h2 class="h2">{e(h["path_h"])}</h2>{path_html(k)}<p class="path-note">{e(h["path_p"])}</p></div>
-</section>
-
-<section class="sec now">
-  <div class="wrap"><div class="split"><h2>{e(h["now_h"])}</h2><div class="body"><p class="lead">{e(h["now_p"])}</p>{now_link}</div></div></div>
 </section>
 
 <section class="sec flush" id="industries">
@@ -184,7 +174,9 @@ def about(k, has_ins):
 
 
 # ---------------------------------------------------------------- Services
-OLD_SVC = {"#market-entry": "#enter", "#sales": "#enter", "#distribution": "#enter", "#brand": "#localize"}
+# Old anchors: before Dec 2026 (market-entry, sales, distribution, brand) and the three-stage model of 9 Dec 2026 (enter, localize).
+OLD_SVC = {"#market-entry": "#prepared", "#sales": "#prepared", "#distribution": "#prepared", "#enter": "#prepared", "#brand": "#own-company", "#localize": "#own-company"}
+ART85 = "https://eur-lex.europa.eu/eli/dir/2014/25/oj"  # Directive 2014/25/EU (utilities procurement), Art. 85: third-country origin above 50%
 OLD_IND = {"#energy-storage": "#grid-power", "#solar-grid": "#grid-power", "#ev-trucks": "#e-mobility", "#engines-power": "#heavy-machinery",
            "#mining-machinery": "#heavy-machinery", "#biomethane": "#water"}
 
@@ -208,9 +200,13 @@ def services(k, has_ins):
         <div><h3>{e(s["bring_h"])}</h3><ul class="ticks">{ticks(x["bring"])}</ul></div>
         <div><h3>{e(s["out_h"])}</h3><p class="fmt">{e(x["outcome"])}</p></div>
       </div></article>''')
+    cmp = "".join(f"<li><b>{e(t)}</b><span>{e(p)}</span></li>" for t, p in s["cmp"])
     body = f'''{phero(k, "services", s["eyebrow"], s["h1"], s["lead"])}
 <nav class="subnav" aria-label="{e(s["eyebrow"])}"><div class="wrap">{sub}</div></nav>
+<section class="sec stone"><div class="wrap"><div class="split"><h2>{e(s["cmp_h"])}</h2><div class="body"><ul class="grid-list">{cmp}</ul><p style="margin-top:32px">{e(s["cmp_p"])}</p></div></div></div></section>
 <section class="sec"><div class="wrap">{"".join(dets)}</div></section>
+<section class="sec dark tight" id="run"><div class="wrap"><div class="split"><h2>{e(s["run_h"])}</h2><div class="body"><p>{e(s["run_p"])}</p>
+  <p><a class="tlink" href="{url(k, "contact")}?type=run">{e(s["run_cta"])} {AR}</a></p></div></div></div></section>
 <section class="sec stone"><div class="wrap">
   <div class="split"><h2>{e(s["spec_h"])}</h2><div class="body"><p>{e(s["spec_p"])}</p></div></div>
   <hr class="rule" style="margin-block:clamp(48px,6vw,72px)">
@@ -299,7 +295,7 @@ def contact(k, has_ins):
 (function(){
   var f=document.getElementById('enquiry');if(!f)return;
   var q=new URLSearchParams(location.search).get('type'),sel=document.getElementById('f-type');
-  q={sales:'expansion',distribution:'expansion',brand:'localize'}[q]||q;
+  q={sales:'prepared',distribution:'prepared',expansion:'prepared',brand:'own-company',localize:'own-company'}[q]||q;
   if(q&&sel&&sel.querySelector('option[value="'+q+'"]'))sel.value=q;
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
@@ -370,9 +366,10 @@ def main():
     en = L["en"]
     llms = ["# Qiao Partners", "", f"> {en['home']['desc']}", "",
             "Qiao Partners is an independent China–Europe market entry and business development firm based in Warsaw, Poland. "
-            "It helps Chinese manufacturers along one path: enter and sell (market diagnosis, entry model, compliance, first European buyers, exclusive commercial representation or distribution), "
-            "localize once demand is proven (EU entity, site selection, local and joint-venture partners, permits and incentives, hiring, European brand), "
-            "and run Europe (ongoing representation, key accounts, channel management, regulatory monitoring). It does not trade as principal. "
+            "It helps Chinese companies enter Poland and Europe by one of four routes: their own European company (recruiting an experienced local team, or the full "
+            "package of strategy, regulation, certification and first clients), the acquisition of a European company (target search and running the process), a joint "
+            "venture (finding the European partner), or an entry of their own with the ground prepared (market, rules, certification, prices, first contacts). "
+            "After entry it can act as ongoing European representation. It does not trade as principal. "
             "It is not a law firm, tax adviser, certification body or investment adviser, and it does not invest or give investment advice.", "",
             "## Services"] + [f"- [{s['title']}]({SITE}{url('en', 'services', s['id'])}): {s['desc']}" for s in en["services"]] + \
            ["", "## Sectors"] + [f"- {i['title']}: {', '.join(i['items'])}" for i in en["industries"]] + \
