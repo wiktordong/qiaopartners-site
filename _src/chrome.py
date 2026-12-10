@@ -227,7 +227,7 @@ def org_ld(k):
             "description": L["en"]["home"]["desc"], "slogan": "You bring the product. We deliver the results.",
             "areaServed": [{"@type": "Place", "name": "Europe"}, {"@type": "Country", "name": "China"}],
             "knowsLanguage": ["en", "zh", "pl", "ru"], "sameAs": [LINKEDIN],
-            "address": {"@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL"},
+            "address": [{"@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL"}, {"@type": "PostalAddress", "addressLocality": "Beijing", "addressCountry": "CN"}],
             "memberOf": [{"@type": "Organization", "name": f'{m["name"]} — {m["full"]["en"]}'} for m in MEMBERS],
             "knowsAbout": ["European market entry for Chinese manufacturers", "Exclusive commercial representation in Europe", "European distribution for Chinese manufacturers",
                            "Finding European buyers", "Certification and CE marking coordination", "Localization of Chinese companies in Europe", "European site selection",

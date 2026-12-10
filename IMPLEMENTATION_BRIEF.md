@@ -6,7 +6,7 @@ Done: new positioning and visual identity, multi-page site (home, about, service
 1. Accenture listed among team members' previous employers (founder: GS, JPM, Tencent).
 2. "7 years" China–Europe experience attributed to the founder (confirmed by Wiktor 13 Nov).
 3. Founder "studied economics and finance in Beijing" (About → Leadership).
-4. Location: site now says only "Warsaw, Poland". Beijing was removed from structured data; the old site claimed Warsaw and Beijing and "3 countries". Re-add only if there is a real presence.
+4. Location (resolved 11 Dec 2026: Wiktor confirmed offices in Warsaw and Beijing). Earlier the site said only "Warsaw, Poland". Beijing was removed from structured data; the old site claimed Warsaw and Beijing and "3 countries". Re-add only if there is a real presence.
 5. Independence statement: not affiliated with any distributor, manufacturer, investor or government body.
 6. "Reply within one working day" promise on the contact page.
 7. Licence for the two photos in `img/brand/` (bridge, glass office).
