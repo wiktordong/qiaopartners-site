@@ -125,6 +125,10 @@ def home(k, has_ins):
   <div class="wrap">{hh(h["svc_h"], url(k, "services"), c["all_services"])}<div class="rows">{svcs}</div></div>
 </section>
 
+<section class="sec now">
+  <div class="wrap"><div class="split"><h2>{e(h["when_h"])}</h2><div class="body"><p class="lead">{e(h["when_p"])}</p></div></div></div>
+</section>
+
 <section class="sec">
   <div class="wrap cred">
     <figure class="cred-pic">{img("meeting.jpg", h["cred_pic"], pos="50% 40%")}</figure>
