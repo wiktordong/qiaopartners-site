@@ -365,7 +365,7 @@ def main():
         + "\n".join(xs) + "\n</urlset>\n")
     en = L["en"]
     llms = ["# Qiao Partners", "", f"> {en['home']['desc']}", "",
-            "Qiao Partners is an independent China–Europe market entry and business development firm based in Warsaw, Poland. "
+            "Qiao Partners is an independent China–Europe market entry and business development firm with offices in Warsaw, Poland and Beijing, China. "
             "It helps manufacturers, above all from China, enter Europe by one of four routes: their own European company (recruiting an experienced local team, or the full "
             "package of strategy, regulation, certification and first clients), the acquisition of a European company (target search and running the process), a joint "
             "venture (finding the European partner), or an entry of their own with the ground prepared (market, rules, certification, prices, first contacts). "
