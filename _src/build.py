@@ -189,21 +189,14 @@ def hash_redirect(m):
 def services(k, has_ins):
     c, s = L[k], L[k]["svc_page"]
     sub = "".join(f'<a href="#{x["id"]}"><span>{x["n"]}</span>{e(x["title"])}</a>' for x in c["services"])
-    ticks = lambda items: "".join(f"<li>{e(n)}</li>" for n in items)
     dets = []
     for x in c["services"]:
         dets.append(f'''<article class="sdet" id="{x["id"]}">
       <div class="l"><span class="n">{x["n"]}</span><h2>{e(x["title"])}</h2><p>{e(x["desc"])}</p>
         <a class="btn solid" href="{url(k, "contact")}?type={x["cta_type"]}">{e(x["cta"])} {AR}</a></div>
-      <div class="r">
-        <div><h3>{e(s["get_h"])}</h3><ul class="ticks">{ticks(x["get"])}</ul></div>
-        <div><h3>{e(s["bring_h"])}</h3><ul class="ticks">{ticks(x["bring"])}</ul></div>
-        <div><h3>{e(s["out_h"])}</h3><p class="fmt">{e(x["outcome"])}</p></div>
-      </div></article>''')
-    cmp = "".join(f"<li><b>{e(t)}</b><span>{e(p)}</span></li>" for t, p in s["cmp"])
+      <div class="r"><div><h3>{e(s["get_h"])}</h3><p class="fmt">{e(x["when"])}</p></div></div></article>''')
     body = f'''{phero(k, "services", s["eyebrow"], s["h1"], s["lead"])}
 <nav class="subnav" aria-label="{e(s["eyebrow"])}"><div class="wrap">{sub}</div></nav>
-<section class="sec stone"><div class="wrap"><div class="split"><h2>{e(s["cmp_h"])}</h2><div class="body"><ul class="grid-list">{cmp}</ul><p style="margin-top:32px">{e(s["cmp_p"])}</p></div></div></div></section>
 <section class="sec"><div class="wrap">{"".join(dets)}</div></section>
 <section class="sec dark tight" id="run"><div class="wrap"><div class="split"><h2>{e(s["run_h"])}</h2><div class="body"><p>{e(s["run_p"])}</p>
   <p><a class="tlink" href="{url(k, "contact")}?type=run">{e(s["run_cta"])} {AR}</a></p></div></div></div></section>
